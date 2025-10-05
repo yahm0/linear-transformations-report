@@ -205,7 +205,7 @@
         arc=2mm
     ]
     \small
-    Linear transformations form the foundation of modern computational mathematics, with applications ranging from computer graphics and robotics to data science and machine learning. This project explores the geometric interpretation of linear transformations by visualizing how various \(2 \times 2\) matrices transform a unit square in the Euclidean plane. Through systematic investigation of rotation, shear, scaling, and reflection, we demonstrate the direct connection between algebraic matrix operations and geometric transformations.
+    Linear transformations form the foundation of modern computational mathematics, with applications ranging from computer graphics and robotics to data science and machine learning. This project explores the geometric interpretation of linear transformations by visualizing how various \(2 \times 2\) matrices transform a unit square in the Euclidean plane. Through systematic investigation of rotation, shear, scaling, reflection, and nilpotent matrices, we demonstrate the direct connection between algebraic matrix operations and geometric transformations.
     
     \vspace{0.3cm}
     Using MATLAB as the computational tool, we apply successive transformations to a unit square and observe the resulting geometric effects. The investigation reveals fundamental properties such as rotational periodicity, directional shearing, uniform scaling, and coordinate reflection. These visualizations provide intuitive understanding of abstract linear algebra concepts including determinants, rank, and matrix composition. The project culminates in an artistic design combining multiple transformations to illustrate the creative potential of linear algebra.
@@ -554,6 +554,73 @@ The first application reflects the square across the diagonal line \(x_2 = x_1\)
 \end{figure}
 
 % -----------------------------------------
+% SUBSECTION: RANK-1 NILPOTENT TRANSFORMATION
+% -----------------------------------------
+\subsection{Rank-1 Nilpotent Transformation}
+
+\begin{definition}
+A \textbf{nilpotent matrix} satisfies \(A^k = 0\) for some positive integer \(k\). The matrix
+\[
+\boxed{\color{matrixcolor}
+A = \begin{bmatrix} 2 & 1 \\ -4 & -2 \end{bmatrix}
+}
+\]
+has the property that \(A^2 = 0\), making it a \textbf{rank-1 nilpotent matrix}.
+\end{definition}
+
+\begin{keyproperties}{Nilpotent Transformation}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Determinant:} \(\det(A) = 0\) (collapses 2D space to 1D)
+    \item \textbf{Rank:} \(\text{rank}(A) = 1\) (image is a line)
+    \item \textbf{Nilpotent property:} \(A^2 = 0\) (second application collapses to a point)
+    \item \textbf{Eigenvalues:} Both eigenvalues are \(\lambda = 0\)
+\end{itemize}
+\end{keyproperties}
+
+\begin{lstlisting}[caption={Rank-1 Nilpotent Transformation}]
+% Rank-1 Nilpotent matrix (A^2 = 0)
+A = [2,  1;
+    -4, -2];
+
+% Verify nilpotent property
+A2 = A * A;  % Should be zero matrix
+
+% Plot transformation
+figure;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 2)
+hold on
+axis([-5, 5, -5, 5])
+axis square
+grid on
+xlabel('x_1')
+ylabel('x_2')
+title('Nilpotent Transformation: A^2 = 0')
+
+% First application: collapses to a line segment
+C = A * B;
+patch(C(1,:), C(2,:), 'y', 'EdgeColor', 'k', 'LineWidth', 2)
+plot(C(1,:), C(2,:), 'ro', 'MarkerSize', 8, 'LineWidth', 2)
+
+% Second application: collapses to origin (zero)
+C2 = A * A * B;  % This will be [0,0,0,0; 0,0,0,0]
+plot(C2(1,1), C2(2,1), 'rx', 'MarkerSize', 12, 'LineWidth', 3)
+
+legend('Original Square', 'After A*B (Line)', 'Vertices', 'After A^2*B (Point)', 'Location', 'northwest')
+hold off
+\end{lstlisting}
+
+\begin{observation}
+The first application of \(A\) collapses the unit square onto a line segment (see Fig.~\ref{fig:nilpotent}). The second application, \(A^2B = 0\), collapses everything to the origin. This demonstrates how a rank-1 matrix reduces the dimension of the space, and how nilpotent behavior leads to eventual collapse to zero.
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\textwidth]{figures/nilpotent.png}}
+    \caption{\textbf{Nilpotent Transformation:} The square collapses to a line segment after one application. A second application collapses to a single point at the origin.}
+    \label{fig:nilpotent}
+\end{figure}
+
+% -----------------------------------------
 % SUBSECTION: ARTISTIC COMPOSITION
 % -----------------------------------------
 \subsection{Artistic Composition}
@@ -633,6 +700,9 @@ Uniform scaling matrices reduce all lengths by the same factor. For scaling fact
 \paragraph{Reflection/Swap Transformation}
 This transformation reflects the square across the line \(x = y\). Applying it twice returns the square to the original position. The determinant of \(-1\) indicates that orientation is reversed (the square is flipped). This is a self-reversing transformation.
 
+\paragraph{Nilpotent Transformation}
+This rank-1 matrix collapses the square onto a line segment with the first application. A second application collapses everything to the origin. The zero determinant indicates dimension reduction, and the nilpotent property \(A^2 = 0\) shows eventual collapse to zero. This demonstrates irreversible dimensional collapse.
+
 \subsection{Connections Between Algebra and Geometry}
 
 Several algebraic properties directly govern geometric behavior:
@@ -699,6 +769,7 @@ Visualizing abstract matrices in action provides intuition that complements alge
 \(\det(A)\) & Determinant of matrix \(A\) \\
 \(A^k\) & Matrix \(A\) raised to power \(k\) \\
 rank\((A)\) & Rank of matrix \(A\) (dimension of column space) \\
+\(\lambda\) & Eigenvalue of a matrix \\
 \((x_1, x_2)\) & Coordinates in the plane \\
 \(\Span\{v\}\) & Set of all scalar multiples of vector \(v\) \\
 \(A^T\) & Transpose of matrix \(A\) \\
@@ -949,6 +1020,45 @@ legend('Original', 'Line x_2=x_1', 'After A*B', 'After A^2*B', ...
     'Location', 'northwest')
 hold off
 saveas(gcf, 'figures/swap.png');
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Figure 5: Rank-1 Nilpotent Transformation (A^2 = 0)
+fprintf('[5/8] Creating nilpotent.png...\n');
+
+% Rank-1 nilpotent matrix
+A = [2,  1;
+    -4, -2];
+
+% Verify nilpotent property
+A2 = A * A;  % Should be zero matrix
+fprintf('A^2 = \n');
+disp(A2);
+
+figure('Position', [100, 100, 600, 600]);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 2)
+hold on
+axis([-5, 5, -5, 5])
+axis square
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Nilpotent Transformation: A^2 = 0', 'FontSize', 14)
+
+% First application: collapses to line segment
+C = A * B;
+patch(C(1,:), C(2,:), 'y', 'EdgeColor', 'k', 'LineWidth', 2)
+plot(C(1,:), C(2,:), 'ro', 'MarkerSize', 8, 'LineWidth', 2)
+
+% Second application: collapses to origin
+C2 = A * A * B;
+plot(C2(1,1), C2(2,1), 'rx', 'MarkerSize', 15, 'LineWidth', 3)
+
+legend('Original Square', 'After A*B (Line)', 'Vertices', ...
+    'After A^2*B (Point)', 'Location', 'northwest')
+hold off
+saveas(gcf, 'figures/nilpotent.png');
 fprintf('Press any key to continue...\n\n');
 pause;
 
