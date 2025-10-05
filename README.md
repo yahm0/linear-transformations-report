@@ -1,8 +1,5 @@
-# The Art of Linear Transformations
-
-**MAS 3105 – Computational Linear Algebra**  
-**Chapter 1 – Project D**  
-**Fall 2025**
+# The Art of Linear Transformations 
+ 
 
 A technical report exploring geometric interpretations of linear transformations through visualization and analysis of 2×2 matrices.
 
@@ -197,7 +194,7 @@ Edit `report.tex` line 6:
 
 ## 🎓 Academic Integrity
 
-This project template follows standard LaTeX best practices for academic reports. The mathematical content, analysis, and MATLAB implementations are original work for MAS 3105 Computational Linear Algebra.
+This project template follows standard LaTeX best practices for academic reports. The mathematical content, analysis, and MATLAB implementations are original work.
 
 ### Rubric Coverage (100 points)
 - **Content** (50 pts): All transformations analyzed with complete solutions
@@ -210,7 +207,7 @@ This project template follows standard LaTeX best practices for academic reports
 
 ## 📄 License
 
-This project is for academic purposes in MAS 3105 – Computational Linear Algebra, Fall 2025.
+This project demonstrates technical writing and scientific computing skills.
 
 ---
 
@@ -222,9 +219,8 @@ This is an individual academic project. Collaboration follows course policies.
 
 ## 📧 Contact
 
-**Adam M. Nuccio**  
-MAS 3105 – Computational Linear Algebra  
-Fall 2025
+**Author**  
+Technical Report Project
 
 ---
 

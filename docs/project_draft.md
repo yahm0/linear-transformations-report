@@ -2,10 +2,8 @@
 
 **Title:** The Art of Linear Transformations  
 **Chapter 1 – Project D**  
-**Author:** Adam M. Nuccio  
-**Course:** MAS 3105 – Computational Linear Algebra  
-**Instructor:** [Instructor Name]  
-**Term:** Fall 2025  
+**Technical Report Project**  
+**Date:** 2025  
 **Date:** October 5, 2025
 
 ---
@@ -443,7 +441,7 @@ The visual approach employed in this project provides valuable intuition that co
 
 # References
 
-1. **Project Assignment:** "The Art of Linear Transformations (Chapter 1 – Project D)," MAS 3105 Computational Linear Algebra, Fall 2025.
+1. **Project Assignment:** "The Art of Linear Transformations," Technical Report Project, 2025.
 
 2. Lay, D. C., Lay, S. R., & McDonald, J. J. (2016). *Linear Algebra and Its Applications* (5th ed.). Pearson. Chapter 1: Linear Equations in Linear Algebra; Chapter 2: Matrix Algebra.
 
@@ -463,9 +461,8 @@ Below is the complete MATLAB script used to generate all visualizations for this
 
 ```matlab
 %% The Art of Linear Transformations - Project D
-% MAS 3105 Computational Linear Algebra
-% Author: Adam M. Nuccio
-% Date: Fall 2025
+% Technical Report Project
+% Date: 2025
 
 %% Setup: Define Unit Square
 % The unit square has vertices at (0,0), (0,1), (1,1), (1,0)

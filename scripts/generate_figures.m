@@ -1,7 +1,6 @@
 %% The Art of Linear Transformations - Figure Generation Script
-% MAS 3105 Computational Linear Algebra
-% Author: Adam M. Nuccio
-% Date: Fall 2025
+% Technical Report Project
+% Date: 2025
 %
 % This script generates all 8 figures for the technical report.
 % Figures are automatically saved to ../figures/ directory.
@@ -16,7 +15,7 @@ end
 
 fprintf('==========================================================\n');
 fprintf('  The Art of Linear Transformations - Figure Generator\n');
-fprintf('  MAS 3105 - Fall 2025\n');
+fprintf('  Technical Report Project - 2025\n');
 fprintf('==========================================================\n\n');
 
 %% Define Unit Square
