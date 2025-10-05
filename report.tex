@@ -1,0 +1,1019 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{mdframed}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% ============================================
+% COLOR DEFINITIONS (Textbook Style)
+% ============================================
+\definecolor{sectioncolor}{RGB}{0,51,102}        % Deep blue for sections
+\definecolor{subsectioncolor}{RGB}{0,102,204}    % Medium blue for subsections
+\definecolor{theoremcolor}{RGB}{230,240,250}     % Light blue for theorem boxes
+\definecolor{observationcolor}{RGB}{255,250,235} % Light yellow for observations
+\definecolor{examplecolor}{RGB}{240,255,240}     % Light green for examples
+\definecolor{warningcolor}{RGB}{255,240,240}     % Light red for important notes
+\definecolor{codebackground}{RGB}{245,245,245}   % Light gray for code
+\definecolor{matrixcolor}{RGB}{139,0,139}        % Dark magenta for matrices
+
+% ============================================
+% CUSTOM THEOREM ENVIRONMENTS (Textbook Style)
+% ============================================
+\tcbuselibrary{theorems,skins,breakable}
+
+% Definition Box (Blue)
+\newtcolorbox{definition}[1][]{
+    colback=theoremcolor,
+    colframe=sectioncolor,
+    fonttitle=\bfseries,
+    title=Definition,
+    #1,
+    breakable
+}
+
+% Observation Box (Yellow)
+\newtcolorbox{observation}[1][]{
+    colback=observationcolor,
+    colframe=orange!70!black,
+    fonttitle=\bfseries,
+    title=Observations,
+    #1,
+    breakable
+}
+
+% Key Properties Box (Green)
+\newtcolorbox{keyproperties}[1][]{
+    colback=examplecolor,
+    colframe=green!50!black,
+    fonttitle=\bfseries,
+    title=Key Algebraic Properties,
+    #1,
+    breakable
+}
+
+% Important Box (Red)
+\newtcolorbox{important}[1][]{
+    colback=warningcolor,
+    colframe=red!70!black,
+    fonttitle=\bfseries,
+    title=Important Connection,
+    #1,
+    breakable
+}
+
+% ============================================
+% MATLAB CODE FORMATTING
+% ============================================
+\lstset{
+    language=Matlab,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue!80!black}\bfseries,
+    commentstyle=\color{green!60!black}\itshape,
+    stringstyle=\color{red!80!black},
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    frameround=tttt,
+    backgroundcolor=\color{codebackground},
+    rulecolor=\color{gray!50},
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=4,
+    captionpos=b,
+    xleftmargin=10pt,
+    xrightmargin=10pt
+}
+
+% ============================================
+% SECTION FORMATTING (Textbook Style)
+% ============================================
+\usepackage{titlesec}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{sectioncolor}}
+  {\thesection}{1em}{}
+  [\titlerule]
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{subsectioncolor}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{subsectioncolor}}
+  {\thesubsubsection}{1em}{}
+
+% ============================================
+% HYPERLINK SETUP
+% ============================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=sectioncolor,
+    filecolor=magenta,      
+    urlcolor=blue!70!black,
+    pdftitle={The Art of Linear Transformations},
+    pdfauthor={Adam M. Nuccio},
+}
+
+% ============================================
+% HEADER/FOOTER
+% ============================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{sectioncolor}{MAS 3105 -- Project D}}
+\fancyhead[R]{\small\textcolor{sectioncolor}{The Art of Linear Transformations}}
+\fancyfoot[C]{\thepage}
+
+% Special page style for first page of sections
+\fancypagestyle{sectionstart}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\thepage}
+}
+
+% ============================================
+% CUSTOM COMMANDS
+% ============================================
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Span}{\text{span}}
+
+% ============================================
+% DOCUMENT BEGIN
+% ============================================
+\begin{document}
+
+% ============================================
+% TITLE PAGE
+% ============================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    % Colored box for title
+    \begin{tcolorbox}[
+        colback=theoremcolor,
+        colframe=sectioncolor,
+        width=\textwidth,
+        arc=3mm,
+        boxrule=1.5pt
+    ]
+        \centering
+        {\Huge\bfseries\color{sectioncolor} The Art of Linear\\[0.2cm] Transformations\par}
+        \vspace{0.3cm}
+        {\Large\color{subsectioncolor} Chapter 1 -- Project D\par}
+    \end{tcolorbox}
+    
+    \vspace{2cm}
+    
+    {\Large\itshape Adam M. Nuccio\par}
+    \vspace{1cm}
+    
+    {\large 
+    \textbf{MAS 3105} -- Computational Linear Algebra\\
+    Instructor: Dr. Brian Curtin\\
+    Fall 2025\\
+    \vspace{0.5cm}
+    October 4, 2025\par}
+    
+    \vfill
+    
+    % Abstract in colored box
+    \begin{tcolorbox}[
+        colback=observationcolor,
+        colframe=orange!70!black,
+        title=\textbf{Abstract},
+        fonttitle=\large\bfseries,
+        width=\textwidth,
+        arc=2mm
+    ]
+    \small
+    Linear transformations form the foundation of modern computational mathematics, with applications ranging from computer graphics and robotics to data science and machine learning. This project explores the geometric interpretation of linear transformations by visualizing how various \(2 \times 2\) matrices transform a unit square in the Euclidean plane. Through systematic investigation of rotation, shear, scaling, and reflection, we demonstrate the direct connection between algebraic matrix operations and geometric transformations.
+    
+    \vspace{0.3cm}
+    Using MATLAB as the computational tool, we apply successive transformations to a unit square and observe the resulting geometric effects. The investigation reveals fundamental properties such as rotational periodicity, directional shearing, uniform scaling, and coordinate reflection. These visualizations provide intuitive understanding of abstract linear algebra concepts including determinants, rank, and matrix composition. The project culminates in an artistic design combining multiple transformations to illustrate the creative potential of linear algebra.
+    \end{tcolorbox}
+    
+    \vspace{1cm}
+    
+\end{titlepage}
+
+% ============================================
+% TABLE OF CONTENTS
+% ============================================
+\tableofcontents
+\thispagestyle{fancy}
+\newpage
+
+% ============================================
+% SECTION 1: MOTIVATION
+% ============================================
+\section{Motivation}
+\thispagestyle{sectionstart}
+
+Linear transformations are ubiquitous in science and engineering. In \textbf{computer graphics}, transformation matrices enable rotation, scaling, and projection of 3D objects onto 2D screens. \textbf{Robotics engineers} use transformation matrices to model joint movements and calculate inverse kinematics. \textbf{Data scientists} employ linear transformations for dimensionality reduction techniques like Principal Component Analysis (PCA). Understanding the geometric interpretation of these transformations is essential for intuition and effective problem-solving.
+
+The algebraic representation of linear transformations as matrices can seem abstract without visualization. A \(2 \times 2\) matrix contains four numbers, but what do these numbers \textit{do} to points in the plane? How does matrix multiplication translate into geometric action? This project addresses these questions by providing a visual laboratory where we can observe transformations in action.
+
+\begin{important}
+The objective of this project is to:
+\begin{enumerate}[leftmargin=*]
+    \item Investigate how specific classes of \(2 \times 2\) matrices transform a unit square
+    \item Explore the effect of repeated transformations (matrix powers)
+    \item Connect algebraic properties (determinant, rank) to geometric behavior
+    \item Develop intuition for composition of transformations
+    \item Create an artistic design demonstrating mastery of linear transformations
+\end{enumerate}
+\end{important}
+
+By transforming a simple unit square with vertices at \((0,0)\), \((0,1)\), \((1,1)\), and \((1,0)\), we can clearly observe stretching, rotation, shearing, reflection, and other geometric effects. The unit square serves as an ideal test object because its simple geometry makes transformation effects immediately visible.
+
+% ============================================
+% SECTION 2: MATHEMATICAL DISCUSSION
+% ============================================
+\newpage
+\section{Mathematical Discussion and Solution Approach}
+\thispagestyle{sectionstart}
+
+% -----------------------------------------
+% SUBSECTION: ROTATION TRANSFORMATIONS
+% -----------------------------------------
+\subsection{Rotation Transformations}
+
+\begin{definition}
+A \textbf{rotation matrix} \(R_\theta\) rotates points counterclockwise about the origin by angle \(\theta\):
+\[
+\boxed{\color{matrixcolor}
+R_\theta = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
+}
+\]
+\end{definition}
+
+\begin{keyproperties}{Rotation}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Determinant:} \(\det(R_\theta) = 1\) (area preserved)
+    \item \textbf{Geometric interpretation:} Points rotate counterclockwise by angle \(\theta\) about the origin
+    \item \textbf{Periodic behavior:} Repeated rotations by \(\theta\) return to original position after \(n = 2\pi/\theta\) steps
+\end{itemize}
+\end{keyproperties}
+
+% --- Rotation by π/6 ---
+\subsubsection{Rotation by \(\theta = \pi/6\) (30 degrees)}
+
+We first investigate rotation by \(\theta = \pi/6\) radians:
+
+\[
+A = \begin{bmatrix} \cos(\pi/6) & -\sin(\pi/6) \\ \sin(\pi/6) & \cos(\pi/6) \end{bmatrix} 
+  = \begin{bmatrix} \sqrt{3}/2 & -1/2 \\ 1/2 & \sqrt{3}/2 \end{bmatrix}
+\]
+
+\textbf{\textcolor{subsectioncolor}{MATLAB Implementation:}}
+
+\begin{lstlisting}[caption={Rotation by \(\pi/6\) (30°)}]
+% Define unit square
+B = [0, 0, 1, 1;
+     0, 1, 1, 0];
+
+% Rotation matrix for theta = pi/6
+A = [cos(pi/6), -sin(pi/6);
+     sin(pi/6),  cos(pi/6)];
+
+% Plot original square
+figure;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k')
+hold on
+axis([-2, 2, -2, 2])
+axis square
+grid on
+xlabel('x_1')
+ylabel('x_2')
+title('Rotation by \theta = \pi/6 (30 degrees)')
+
+% Apply successive rotations
+colors = ['y', 'r', 'g', 'b', 'm', 'k', 'c', 'y', 'r', 'g', 'b', 'm'];
+for k = 1:12
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k')
+end
+hold off
+\end{lstlisting}
+
+\begin{observation}
+Each application rotates the square by \(30^\circ\). After 12 applications (\(12 \times 30^\circ = 360^\circ\)), the square returns to its starting position. The pattern forms a 12-petaled shape (see Fig.~\ref{fig:rotation_pi6}). The determinant equals 1, confirming that area is preserved throughout.
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\textwidth]{figures/rotation_pi6.png}}
+    \caption{\textbf{Rotation by \(\pi/6\):} Unit square rotated 12 times by \(30^\circ\) intervals, forming a 12-petaled mandala pattern.}
+    \label{fig:rotation_pi6}
+\end{figure}
+
+% --- Rotation by π/4 ---
+\subsubsection{Rotation by \(\theta = \pi/4\) (45 degrees)}
+
+Modifying the angle to \(\theta = \pi/4\):
+
+\[
+A = \begin{bmatrix} \cos(\pi/4) & -\sin(\pi/4) \\ \sin(\pi/4) & \cos(\pi/4) \end{bmatrix} 
+  = \begin{bmatrix} \sqrt{2}/2 & -\sqrt{2}/2 \\ \sqrt{2}/2 & \sqrt{2}/2 \end{bmatrix}
+\]
+
+Since \(8 \times 45^\circ = 360^\circ\), we expect a full rotation after 8 steps.
+
+\begin{observation}
+The square completes one full rotation in 8 steps, creating an 8-petaled pattern (see Fig.~\ref{fig:rotation_pi4}). The pattern is less dense than the \(30^\circ\) case but shows the same periodic behavior. Area remains constant at each step.
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\textwidth]{figures/rotation_pi4.png}}
+    \caption{\textbf{Rotation by \(\pi/4\):} Unit square rotated 8 times by \(45^\circ\) intervals, forming an 8-petaled pattern.}
+    \label{fig:rotation_pi4}
+\end{figure}
+
+% --- Rotation by π/12 ---
+\subsubsection{Rotation by \(\theta = \pi/12\) (15 degrees)}
+
+For a smaller rotation angle \(\theta = \pi/12\):
+
+\[
+A = \begin{bmatrix} \cos(\pi/12) & -\sin(\pi/12) \\ \sin(\pi/12) & \cos(\pi/12) \end{bmatrix}
+\]
+
+Since \(24 \times 15^\circ = 360^\circ\), we expect 24 iterations for a complete cycle.
+
+\begin{observation}
+The square requires 24 applications to complete a full rotation (see Fig.~\ref{fig:rotation_pi12}). Smaller rotation angles require more steps to return to the original position, producing denser visual patterns. All rotations preserve both area and shape.
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\textwidth]{figures/rotation_pi12.png}}
+    \caption{\textbf{Rotation by \(\pi/12\):} Unit square rotated 24 times by \(15^\circ\) intervals, forming a dense 24-petaled pattern.}
+    \label{fig:rotation_pi12}
+\end{figure}
+
+% -----------------------------------------
+% SUBSECTION: SHEAR TRANSFORMATION
+% -----------------------------------------
+\newpage
+\subsection{Shear Transformation}
+
+\begin{definition}
+A \textbf{shear transformation} ``slants'' the shape while keeping one axis fixed:
+\[
+\boxed{\color{matrixcolor}
+A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}
+}
+\]
+This is an upper triangular matrix that shears horizontally.
+\end{definition}
+
+\begin{keyproperties}{Shear}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Determinant:} \(\det(A) = 1\) (area preserved)
+    \item \textbf{Geometric interpretation:} Points shift horizontally in proportion to their vertical position: \((x_1, x_2) \mapsto (x_1 + 2x_2, x_2)\)
+    \item \textbf{Invariant axis:} The horizontal axis (\(x_2 = 0\)) remains fixed
+\end{itemize}
+\end{keyproperties}
+
+\begin{lstlisting}[caption={Shear Transformation}]
+% Shear matrix
+A = [1, 2;
+     0, 1];
+
+% Plot original and successive transformations
+figure;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 1.5)
+hold on
+axis([-2, 15, -0.5, 1.5])
+axis equal
+grid on
+xlabel('x_1')
+ylabel('x_2')
+title('Shear Transformation')
+
+colors = ['y', 'r', 'g', 'b', 'm'];
+for k = 1:5
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k', 'LineWidth', 1.5)
+end
+hold off
+\end{lstlisting}
+
+\begin{observation}
+Repeated shearing slants the square progressively (see Fig.~\ref{fig:shear}). After \(k\) applications, the shear factor becomes \(2k\). The square transforms into increasingly elongated parallelograms. Unlike rotations, shearing does not cycle back; the distortion grows without bound. The area remains constant despite the changing shape, as confirmed by \(\det(A) = 1\).
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.75\textwidth]{figures/shear.png}}
+    \caption{\textbf{Shear Transformation:} Progressive horizontal shearing showing unbounded growth. Each iteration increases the horizontal displacement linearly.}
+    \label{fig:shear}
+\end{figure}
+
+% -----------------------------------------
+% SUBSECTION: SCALING TRANSFORMATION
+% -----------------------------------------
+\subsection{Scaling Transformation}
+
+\begin{definition}
+A \textbf{uniform scaling matrix} shrinks or expands uniformly in all directions:
+\[
+\boxed{\color{matrixcolor}
+A = \begin{bmatrix} 1/2 & 0 \\ 0 & 1/2 \end{bmatrix}
+}
+\]
+This diagonal matrix scales each coordinate by factor \(1/2\).
+\end{definition}
+
+\begin{keyproperties}{Scaling}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Determinant:} \(\det(A) = 1/4\) (area reduced by factor of 4)
+    \item \textbf{Geometric interpretation:} Each point \((x_1, x_2)\) is mapped to \((x_1/2, x_2/2)\), moving closer to the origin
+    \item \textbf{Long-term behavior:} The square shrinks toward the origin as iterations increase
+\end{itemize}
+\end{keyproperties}
+
+\begin{lstlisting}[caption={Scaling Transformation (factor = 1/2)}]
+% Scaling matrix
+A = [1/2, 0;
+     0,   1/2];
+
+% Plot successive scalings
+figure;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 1.5)
+hold on
+axis([0, 1.2, 0, 1.2])
+axis square
+grid on
+xlabel('x_1')
+ylabel('x_2')
+title('Scaling Transformation (factor = 1/2)')
+
+colors = ['y', 'r', 'g', 'b', 'm'];
+for k = 1:5
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k', 'LineWidth', 1.5)
+end
+hold off
+\end{lstlisting}
+
+\begin{observation}
+Each application shrinks the square by half in each dimension (see Fig.~\ref{fig:scale}). After \(k\) iterations, the square has side length \((1/2)^k\). The squares nest inside one another, converging toward the origin. The area decreases by a factor of 4 with each step, matching the determinant value of \(1/4\).
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\textwidth]{figures/scale.png}}
+    \caption{\textbf{Scaling Transformation:} Nested squares shrinking by factor \(1/2\) each iteration, converging to the origin.}
+    \label{fig:scale}
+\end{figure}
+
+% -----------------------------------------
+% SUBSECTION: REFLECTION/SWAP
+% -----------------------------------------
+\subsection{Reflection/Swap Transformation}
+
+\begin{definition}
+The \textbf{swap matrix} exchanges the \(x_1\) and \(x_2\) coordinates:
+\[
+\boxed{\color{matrixcolor}
+A = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
+}
+\]
+This matrix reflects points across the line \(x_2 = x_1\).
+\end{definition}
+
+\begin{keyproperties}{Reflection/Swap}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Determinant:} \(\det(A) = -1\) (area preserved, orientation reversed)
+    \item \textbf{Geometric interpretation:} Points \((x_1, x_2)\) are mapped to \((x_2, x_1)\), swapping coordinates
+    \item \textbf{Self-inverse:} \(A^2 = I\) (two applications return to the start)
+\end{itemize}
+\end{keyproperties}
+
+\begin{lstlisting}[caption={Reflection/Swap Transformation}]
+% Swap/Reflection matrix
+A = [0, 1;
+     1, 0];
+
+% Plot transformation
+figure;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 2)
+hold on
+axis([-0.2, 1.2, -0.2, 1.2])
+axis square
+grid on
+xlabel('x_1')
+ylabel('x_2')
+title('Reflection across x_2 = x_1')
+
+% Draw reflection line
+plot([0, 1.2], [0, 1.2], 'r--', 'LineWidth', 2)
+
+% First application
+C = A * B;
+patch(C(1,:), C(2,:), 'y', 'EdgeColor', 'k', 'LineWidth', 2)
+
+% Second application (returns to original)
+C2 = A * A * B;
+patch(C2(1,:), C2(2,:), 'r', 'EdgeColor', 'k', 'LineWidth', 2, 'FaceAlpha', 0.3)
+
+legend('Original', 'Line x_2=x_1', 'After A*B', 'After A^2*B', 'Location', 'northwest')
+hold off
+\end{lstlisting}
+
+\begin{observation}
+The first application reflects the square across the diagonal line \(x_2 = x_1\) (see Fig.~\ref{fig:swap}). A second application returns the square to its original position. The negative determinant indicates that orientation is reversed: the square is ``flipped'' rather than simply rotated.
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\textwidth]{figures/swap.png}}
+    \caption{\textbf{Reflection Transformation:} The square reflects across the diagonal \(x_2 = x_1\). Two reflections return to the original.}
+    \label{fig:swap}
+\end{figure}
+
+% -----------------------------------------
+% SUBSECTION: ARTISTIC COMPOSITION
+% -----------------------------------------
+\subsection{Artistic Composition}
+
+To demonstrate creative use of transformations, we compose rotation and scaling to create a spiral pattern.
+
+\begin{important}{Design Concept}
+Combine a small rotation with slight scaling and shear to create an expanding spiral. By choosing a composition where the pattern grows outward, we generate an artistic design.
+\end{important}
+
+\begin{lstlisting}[caption={Artistic Spiral Composition}]
+% Artistic composition: Rotation + Scaling + Shear
+theta = pi/16;  % Small rotation (11.25 degrees)
+R = [cos(theta), -sin(theta);
+     sin(theta),  cos(theta)];
+
+S = [1.08, 0.15;   % Slight scaling + shear
+     0.05, 1.08];
+
+A = S * R;  % Composition
+
+% Create spiral design
+figure;
+axis([-20, 20, -20, 20])
+axis square
+hold on
+grid on
+xlabel('x_1')
+ylabel('x_2')
+title('Artistic Composition: Expanding Spiral')
+
+colors = 'cymrgbk';
+for k = 0:50
+    C = A^k * B;
+    color_idx = mod(k, 7) + 1;
+    patch(C(1,:), C(2,:), colors(color_idx), 'EdgeColor', 'k')
+    
+    % Stop if squares get too large
+    if max(abs(C(:))) > 25
+        break;
+    end
+end
+hold off
+\end{lstlisting}
+
+\begin{observation}
+By composing a rotation matrix with a scaling-shear matrix, each iteration rotates the square slightly while expanding and shearing it (see Fig.~\ref{fig:artistic}). This creates an outward spiral pattern resembling a nautilus shell. The pattern grows because the combined transformation expands the square with each step. This demonstrates how transformations can be combined to create visually appealing and mathematically meaningful designs.
+\end{observation}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.75\textwidth]{figures/artistic_spiral.png}}
+    \caption{\textbf{Artistic Spiral:} Composition of rotation, scaling, and shear creates an expanding spiral pattern. Demonstrates the creative potential of linear transformations.}
+    \label{fig:artistic}
+\end{figure}
+
+% ============================================
+% SECTION 3: DISCUSSION AND CONCLUSIONS
+% ============================================
+\newpage
+\section{Discussion and Conclusions}
+\thispagestyle{sectionstart}
+
+This investigation demonstrates how matrix operations correspond to geometric actions. By visualizing transformation effects on a unit square, we observe how the four numbers in a \(2 \times 2\) matrix determine geometric behavior.
+
+\subsection{Summary of Observed Effects}
+
+\paragraph{Rotation Transformations}
+Rotation matrices preserve shape and area; only orientation changes. Successive rotations by angle \(\theta\) cycle through angles, returning to the original position after \(n = 2\pi/\theta\) steps. The number of ``petals'' in the resulting pattern equals \(n\). The determinant of 1 confirms area preservation at each step.
+
+\paragraph{Shear Transformations}
+Shear matrices preserve area but slant the square progressively. Sides remain parallel, but angles change. Unlike rotations, shearing does not exhibit periodic behavior; the distortion grows unboundedly. The determinant of 1 confirms area preservation despite shape distortion.
+
+\paragraph{Scaling Transformations}
+Uniform scaling matrices reduce all lengths by the same factor. For scaling factor \(0 < r < 1\), repeated applications shrink the shape toward the origin. For \(r > 1\), the shape would grow without bound. The determinant \(r^2\) quantifies how area changes: in our example, \(\det(A) = 1/4\) means area is reduced by a factor of 4 at each step.
+
+\paragraph{Reflection/Swap Transformation}
+This transformation reflects the square across the line \(x = y\). Applying it twice returns the square to the original position. The determinant of \(-1\) indicates that orientation is reversed (the square is flipped). This is a self-reversing transformation.
+
+\subsection{Connections Between Algebra and Geometry}
+
+Several algebraic properties directly govern geometric behavior:
+
+\begin{important}{Key Connections Between Algebra and Geometry}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Determinant:} The determinant measures how area changes. \(|\det A| = 1\) means area is preserved. \(|\det A| < 1\) means area shrinks. \(|\det A| > 1\) means area expands. \(\det A = 0\) means area collapses to zero. The sign indicates whether orientation is preserved (+) or reversed (\(-\)).
+    
+    \item \textbf{Rank:} Full rank (rank = 2) transformations are reversible and preserve dimension. Rank-deficient transformations (rank \(< 2\)) project onto lower-dimensional spaces, losing information permanently.
+    
+    \item \textbf{Matrix Powers:} Repeated application of a matrix corresponds to raising it to a power \(A^k\). Long-term behavior varies by transformation type. Rotations cycle periodically. Shearing grows unboundedly in one direction. Scaling with factor \(r < 1\) converges to the origin.
+    
+    \item \textbf{Reversibility:} Transformations with nonzero determinant are reversible; we can undo them by applying the inverse matrix. Transformations with zero determinant are irreversible; they lose information that cannot be recovered.
+\end{itemize}
+\end{important}
+
+\subsection{Recommendations for Extensions}
+
+This project could be extended in several directions:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{3D Transformations:} Extend to \(3 \times 3\) matrices transforming a unit cube, exploring rotations about different axes, shears, and projections.
+    
+    \item \textbf{Different Shapes:} Apply the same transformations to circles, triangles, or more complex polygons to see how geometry affects the visual outcome.
+    
+    \item \textbf{Animation:} Generate animated sequences showing smooth interpolation between transformation states or continuous rotation over time.
+\end{enumerate}
+
+\vspace{0.5cm}
+\begin{tcolorbox}[
+    colback=examplecolor,
+    colframe=green!50!black,
+    title=\textbf{Concluding Remarks},
+    fonttitle=\large\bfseries
+]
+Visualizing abstract matrices in action provides intuition that complements algebraic manipulation. The connection between algebraic properties (determinant, rank) and geometric effects (area scaling, orientation reversal) demonstrates the unity of mathematical concepts. Understanding these connections aids problem-solving in applications from computer graphics to data analysis.
+\end{tcolorbox}
+
+% ============================================
+% SECTION 4: NOMENCLATURE
+% ============================================
+\newpage
+\section{Nomenclature}
+
+\begin{table}[H]
+\centering
+\begin{tcolorbox}[
+    colback=white,
+    colframe=sectioncolor,
+    width=\textwidth,
+    arc=2mm
+]
+\begin{tabular}{cp{10cm}}
+\toprule
+\textbf{\color{sectioncolor}Symbol} & \textbf{\color{sectioncolor}Description} \\
+\midrule
+\(\R^2\) & Two-dimensional Euclidean space \\
+\(A\) & \(2 \times 2\) transformation matrix \\
+\(B\) & Matrix storing unit square vertices (\(2 \times 4\) matrix) \\
+\(C\) & Transformed vertex matrix \\
+\(R_\theta\) & Rotation matrix by angle \(\theta\) \\
+\(\theta\) & Rotation angle (radians) \\
+\(I\) & Identity matrix \\
+\(\det(A)\) & Determinant of matrix \(A\) \\
+\(A^k\) & Matrix \(A\) raised to power \(k\) \\
+rank\((A)\) & Rank of matrix \(A\) (dimension of column space) \\
+\((x_1, x_2)\) & Coordinates in the plane \\
+\(\Span\{v\}\) & Set of all scalar multiples of vector \(v\) \\
+\(A^T\) & Transpose of matrix \(A\) \\
+\(A^{-1}\) & Inverse of matrix \(A\) \\
+\bottomrule
+\end{tabular}
+\end{tcolorbox}
+\caption{Nomenclature and symbols used in this report}
+\end{table}
+
+% ============================================
+% SECTION 5: REFERENCES
+% ============================================
+\section{References}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Project Assignment:} ``The Art of Linear Transformations (Chapter 1 -- Project D),'' MAS 3105 Computational Linear Algebra, Fall 2025.
+    
+    \item Lay, D. C., Lay, S. R., \& McDonald, J. J. (2016). \textit{Linear Algebra and Its Applications} (5th ed.). Pearson. Chapter 1: Linear Equations in Linear Algebra; Chapter 2: Matrix Algebra.
+    
+    \item ``Linear transformation'' (2025). In \textit{Wikipedia}. Retrieved October 4, 2025, from \url{https://en.wikipedia.org/wiki/Linear_transformation}
+    
+    \item ``Transformation matrix'' (2025). In \textit{Wikipedia}. Retrieved October 4, 2025, from \url{https://en.wikipedia.org/wiki/Transformation_matrix}
+    
+    \item ``Rotation matrix'' (2025). In \textit{Wikipedia}. Retrieved October 4, 2025, from \url{https://en.wikipedia.org/wiki/Rotation_matrix}
+    
+    \item Strang, G. (2016). \textit{Introduction to Linear Algebra} (5th ed.). Wellesley-Cambridge Press. Chapter 2: Solving Linear Equations; Chapter 6: Eigenvalues and Eigenvectors.
+    
+    \item Ghys, É., Alvarez, J., \& the Dimensions Team (2008). \textit{Dimensions -- A walk through mathematics}. École Normale Supérieure de Lyon and CNRS. Retrieved from \url{https://www.dimensions-math.org/}
+\end{enumerate}
+
+% ============================================
+% APPENDIX
+% ============================================
+\newpage
+\appendix
+\section{Complete MATLAB Code}
+
+Below is the complete MATLAB script used to generate all visualizations for this project. The code is organized into sections corresponding to each transformation type.
+
+\begin{lstlisting}[caption={Complete MATLAB Implementation - The Art of Linear Transformations}]
+%% The Art of Linear Transformations - Project D
+% MAS 3105 Computational Linear Algebra
+% Author: Adam M. Nuccio
+% Date: Fall 2025
+
+%% Setup: Define Unit Square
+% The unit square has vertices at (0,0), (0,1), (1,1), (1,0)
+% First row = x1 coordinates, second row = x2 coordinates
+B = [0, 0, 1, 1;
+     0, 1, 1, 0];
+
+%% Section 1: Rotation by theta = pi/6 (30 degrees)
+fprintf('=== Rotation by pi/6 ===\n');
+
+% Define rotation matrix
+theta = pi/6;
+A = [cos(theta), -sin(theta);
+     sin(theta),  cos(theta)];
+
+fprintf('Rotation matrix:\n');
+disp(A);
+fprintf('Determinant: %.4f\n', det(A));
+
+% Visualize successive rotations
+figure(1);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k')
+hold on
+axis([-1.5, 1.5, -1.5, 1.5])
+axis square
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Rotation by \theta = \pi/6 (30 degrees)', 'FontSize', 14)
+
+colors = ['y', 'r', 'g', 'b', 'm', 'k', 'c', 'y', 'r', 'g', 'b', 'm'];
+for k = 1:12
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k')
+end
+hold off
+saveas(gcf, 'figures/rotation_pi6.png');
+fprintf('After 12 rotations, angle = %d degrees\n', 12*30);
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Section 2a: Rotation by theta = pi/4 (45 degrees)
+fprintf('=== Rotation by pi/4 ===\n');
+
+theta = pi/4;
+A = [cos(theta), -sin(theta);
+     sin(theta),  cos(theta)];
+
+fprintf('Expected full rotation after %d iterations\n', round(2*pi/theta));
+
+figure(2);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k')
+hold on
+axis([-1.5, 1.5, -1.5, 1.5])
+axis square
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Rotation by \theta = \pi/4 (45 degrees)', 'FontSize', 14)
+
+colors = ['y', 'r', 'g', 'b', 'm', 'k', 'c', 'y'];
+for k = 1:8
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k')
+end
+hold off
+saveas(gcf, 'figures/rotation_pi4.png');
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Section 2b: Rotation by theta = pi/12 (15 degrees)
+fprintf('=== Rotation by pi/12 ===\n');
+
+theta = pi/12;
+A = [cos(theta), -sin(theta);
+     sin(theta),  cos(theta)];
+
+fprintf('Expected full rotation after %d iterations\n', round(2*pi/theta));
+
+figure(3);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k')
+hold on
+axis([-1.5, 1.5, -1.5, 1.5])
+axis square
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Rotation by \theta = \pi/12 (15 degrees)', 'FontSize', 14)
+
+colors = 'ymrgbck';
+for k = 1:24
+    C = A^k * B;
+    color_idx = mod(k-1, 7) + 1;
+    patch(C(1,:), C(2,:), colors(color_idx), 'EdgeColor', 'k')
+end
+hold off
+saveas(gcf, 'figures/rotation_pi12.png');
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Section 3a: Shear Transformation
+fprintf('=== Shear Transformation ===\n');
+
+A = [1, 2;
+     0, 1];
+
+fprintf('Shear matrix:\n');
+disp(A);
+fprintf('Determinant: %.4f\n', det(A));
+
+figure(4);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 1.5)
+hold on
+axis([-2, 15, -0.5, 1.5])
+axis equal
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Shear Transformation', 'FontSize', 14)
+
+colors = ['y', 'r', 'g', 'b', 'm'];
+for k = 1:5
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k', 'LineWidth', 1.5)
+    fprintf('Iteration %d: Top-right corner at (%.1f, %.1f)\n', ...
+        k, C(1,3), C(2,3));
+end
+hold off
+saveas(gcf, 'figures/shear.png');
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Section 3b: Scaling Transformation
+fprintf('=== Scaling Transformation ===\n');
+
+A = [1/2, 0;
+     0,   1/2];
+
+fprintf('Scaling matrix:\n');
+disp(A);
+fprintf('Determinant: %.4f\n', det(A));
+
+figure(5);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 1.5)
+hold on
+axis([0, 1.2, 0, 1.2])
+axis square
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Scaling Transformation (factor = 1/2)', 'FontSize', 14)
+
+colors = ['y', 'r', 'g', 'b', 'm'];
+for k = 1:5
+    C = A^k * B;
+    patch(C(1,:), C(2,:), colors(k), 'EdgeColor', 'k', 'LineWidth', 1.5)
+    fprintf('Iteration %d: Side length = %.4f\n', k, (0.5)^k);
+end
+hold off
+saveas(gcf, 'figures/scale.png');
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Section 3c: Swap/Reflection Transformation
+fprintf('=== Swap/Reflection Transformation ===\n');
+
+A = [0, 1;
+     1, 0];
+
+fprintf('Swap matrix:\n');
+disp(A);
+fprintf('Determinant: %.4f\n', det(A));
+fprintf('Note: A^2 = I (self-inverse)\n');
+
+figure(6);
+clf;
+patch(B(1,:), B(2,:), 'c', 'EdgeColor', 'k', 'LineWidth', 2)
+hold on
+axis([-0.2, 1.2, -0.2, 1.2])
+axis square
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Reflection across x_2 = x_1', 'FontSize', 14)
+
+% Draw reflection line
+plot([0, 1.2], [0, 1.2], 'r--', 'LineWidth', 2)
+
+% First reflection
+C = A * B;
+patch(C(1,:), C(2,:), 'y', 'EdgeColor', 'k', 'LineWidth', 2)
+
+% Second reflection (returns to original)
+C2 = A * A * B;
+patch(C2(1,:), C(2,:), 'r', 'EdgeColor', 'k', ...
+    'LineWidth', 2, 'FaceAlpha', 0.3)
+
+legend('Original', 'Line x_2=x_1', 'After A*B', 'After A^2*B', ...
+    'Location', 'northwest')
+hold off
+saveas(gcf, 'figures/swap.png');
+fprintf('Press any key to continue...\n\n');
+pause;
+
+%% Section 4: Artistic Composition
+fprintf('=== Artistic Composition: Spiral Pattern ===\n');
+
+% Combine rotation with scaling and shear
+theta = pi/16;  % 11.25 degree rotation
+R = [cos(theta), -sin(theta);
+     sin(theta),  cos(theta)];
+
+S = [1.08, 0.15;   % Slight scaling + shear
+     0.05, 1.08];
+
+A = S * R;  % Composition
+
+fprintf('Composition matrix A = S * R:\n');
+disp(A);
+fprintf('Determinant: %.4f\n', det(A));
+
+figure(7);
+clf;
+axis([-20, 20, -20, 20])
+axis square
+hold on
+grid on
+xlabel('x_1', 'FontSize', 12)
+ylabel('x_2', 'FontSize', 12)
+title('Artistic Composition: Expanding Spiral', 'FontSize', 14)
+
+colors = 'cymrgbk';
+for k = 0:50
+    C = A^k * B;
+    color_idx = mod(k, 7) + 1;
+    patch(C(1,:), C(2,:), colors(color_idx), 'EdgeColor', 'k')
+    
+    % Stop if squares get too large
+    if max(abs(C(:))) > 25
+        fprintf('Stopping at iteration %d (squares too large)\n', k);
+        break;
+    end
+end
+hold off
+saveas(gcf, 'figures/artistic_spiral.png');
+
+fprintf('Spiral created by composing rotation with expansion.\n');
+fprintf('\n=== End of Program ===\n');
+\end{lstlisting}
+
+\vspace{1cm}
+\begin{center}
+\begin{tcolorbox}[
+    colback=theoremcolor,
+    colframe=sectioncolor,
+    width=0.8\textwidth,
+    arc=3mm
+]
+\centering
+\textbf{\large End of Report}\\[0.3cm]
+\textit{The Art of Linear Transformations}\\
+Adam M. Nuccio\\
+MAS 3105 -- Fall 2025
+\end{tcolorbox}
+\end{center}
+
+\end{document}
+
