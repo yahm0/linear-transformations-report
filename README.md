@@ -182,12 +182,6 @@ Edit `report.tex` lines 18-24:
 \definecolor{theoremcolor}{RGB}{230,240,250}     % Definition boxes
 ```
 
-### Update Author Info
-Edit `report.tex` line 84:
-```latex
-Instructor: [Instructor Name]\\
-```
-
 ### Modify Margins
 Edit `report.tex` line 6:
 ```latex
@@ -203,28 +197,9 @@ Edit `report.tex` line 6:
 
 ---
 
-## 🎓 Academic Integrity
-
-This project template follows standard LaTeX best practices for academic reports. The mathematical content, analysis, and MATLAB implementations are original work.
-
-### Rubric Coverage (100 points)
-- **Content** (50 pts): All transformations analyzed with complete solutions
-- **Background** (15 pts): Citations and external sources included
-- **Format** (10 pts): Follows engineering report structure
-- **Technology** (10 pts): Complete MATLAB implementation
-- **Writing** (15 pts): Professional presentation with illustrations
-
----
-
 ## 📄 License
 
 This project demonstrates technical writing and scientific computing skills.
-
----
-
-## 🤝 Contributing
-
-This is an individual academic project. Collaboration follows course policies.
 
 ---
 

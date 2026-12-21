@@ -1,6 +1,4 @@
 %% The Art of Linear Transformations - Figure Generation Script
-% Technical Report Project
-% Date: 2025
 %
 % This script generates all 8 figures for the technical report.
 % Figures are automatically saved to ../figures/ directory.
@@ -15,7 +13,6 @@ end
 
 fprintf('==========================================================\n');
 fprintf('  The Art of Linear Transformations - Figure Generator\n');
-fprintf('  Technical Report Project - 2025\n');
 fprintf('==========================================================\n\n');
 
 %% Define Unit Square
