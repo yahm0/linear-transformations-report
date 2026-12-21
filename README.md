@@ -23,12 +23,12 @@ This project investigates how various classes of matrices transform a unit squar
 
 ```
 linear-transformations-report/
-├── report.tex              # Main LaTeX source (1,129 lines)
+├── report.tex              # Main LaTeX source (1,113 lines)
 ├── README.md               # Project documentation
 ├── Makefile                # Build automation
 ├── .gitignore              # Git ignore rules
 ├── build/                  # Compilation outputs
-│   ├── report.pdf         # Final PDF (30+ pages)
+│   ├── report.pdf         # Final PDF (26 pages)
 │   └── *.aux, *.log       # LaTeX auxiliary files
 ├── figures/                # Generated visualizations (8 PNG files)
 │   ├── rotation_pi6.png   # 30° rotation pattern
@@ -120,7 +120,7 @@ The report includes **textbook-quality formatting**:
 - **References** – Six academic sources
 - **Appendix** – Complete MATLAB code (8 figures)
 
-**Total:** 30+ pages of publication-quality technical writing
+**Total:** 26 pages
 
 ---
 
@@ -227,11 +227,11 @@ Technical Report Project
 - 🎨 **Textbook-style formatting** with custom colors and professional boxes
 - 📐 **8 high-quality visualizations** showing geometric effects of transformations
 - 💻 **Complete MATLAB implementation** with automated figure generation
-- 📝 **30+ page technical report** following engineering documentation standards
+- 📝 **26-page technical report** following engineering documentation standards
 - 🔗 **Hyperlinked navigation** throughout the document (TOC, figures, references)
 - ✅ **Professional structure** following LaTeX best practices
 - 🧹 **Clean repository** with only essential files for portfolio showcase
-- 📊 **1,129 lines** of production LaTeX code
+- 📊 **1,113 lines** of production LaTeX code
 - 🎓 **Portfolio-ready** with anonymized content
 
 ---
