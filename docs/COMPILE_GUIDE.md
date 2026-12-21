@@ -68,7 +68,6 @@ All packages are standard in most LaTeX distributions. If you get errors, ensure
 
 - [ ] Create `images/` folder
 - [ ] Generate 8 MATLAB figures (or use placeholders)
-- [ ] Replace `[Instructor Name]` on title page
 - [ ] Run MATLAB code to create figures
 
 ## 🎨 Color Scheme
